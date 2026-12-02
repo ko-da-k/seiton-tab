@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Seiton Tab",
+  "version": "1.0.0",
+  "description": "タブをドメインのアルファベット順に並べ替えます。タブグループと分割ビューを保ったまま整頓します。",
+  "minimum_chrome_version": "120",
+  "permissions": ["tabs", "tabGroups", "storage"],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Seiton Tab: このウィンドウのタブを並べ替える"
+  },
+  "options_ui": {
+    "page": "src/options.html",
+    "open_in_tab": true
+  }
+}

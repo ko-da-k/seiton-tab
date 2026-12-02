@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>Seiton Tab の設定</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+        max-width: 560px;
+        font: 13px/1.6 system-ui, sans-serif;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: 15px;
+      }
+      fieldset {
+        margin: 0 0 16px;
+        padding: 0;
+        border: none;
+      }
+      legend {
+        padding: 0;
+        margin-bottom: 4px;
+        font-weight: 600;
+      }
+      p.hint {
+        margin: 0 0 8px;
+        opacity: 0.7;
+      }
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 6px;
+        font: 13px/1.5 ui-monospace, monospace;
+      }
+      label {
+        display: block;
+        margin: 2px 0;
+      }
+      button {
+        font: inherit;
+        padding: 5px 12px;
+        cursor: pointer;
+      }
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+      }
+      .status {
+        opacity: 0;
+        color: #1e8e3e;
+        transition: opacity 0.15s;
+      }
+      .status.shown {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Seiton Tab</h1>
+
+    <fieldset>
+      <legend>優先して先頭に並べる URL</legend>
+      <p class="hint">
+        <code>ホスト名</code> または <code>ホスト名/パス</code> を 1 行に 1 つ書きます。
+        上の行ほど前に並び、複数の行に当てはまるタブは上の行に入ります。どれにも当てはまらないタブは、その後ろにアルファベット順で並びます。
+        <code>github.com</code> は <code>gist.github.com</code> などのサブドメインにも、
+        <code>github.com/ko-da-k</code> は <code>github.com/ko-da-k/repo</code> などの配下のページにも当てはまります。
+      </p>
+      <textarea id="priority-hosts" rows="8" placeholder="scrapbox.io/ko-da-k&#10;scrapbox.io&#10;github.com/ko-da-k&#10;github.com"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>自動で並べ替えるタイミング</legend>
+      <label><input type="radio" name="auto-sort-trigger" value="newTab" /> 新しいタブを開いたとき</label>
+      <label><input type="radio" name="auto-sort-trigger" value="navigate" /> 新しいタブを開いたときと、ページを移動したとき</label>
+      <label><input type="radio" name="auto-sort-trigger" value="off" /> 自動では並べ替えない</label>
+    </fieldset>
+
+    <div class="footer">
+      <span class="status" id="status">保存しました</span>
+      <button type="button" id="save">保存</button>
+    </div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

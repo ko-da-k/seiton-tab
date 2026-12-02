@@ -1,0 +1,14 @@
+# Checks to run before a change is recorded.
+#
+# jj does not run git hooks, so nothing here fires by itself: the `jj check`
+# alias runs `lefthook run pre-commit` over everything between trunk() and @.
+# Under plain git the same file works as a hook after `lefthook install`.
+#
+# The job is whole-tree, with `glob` deciding only whether it runs at all:
+# a change to src/ can break a test that was not touched.
+
+pre-commit:
+  jobs:
+    - name: node test
+      glob: "*.js"
+      run: node --test
