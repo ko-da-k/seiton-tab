@@ -83,8 +83,6 @@ hatenablog.com
 node --test
 ```
 
-`lefthook.yml` の pre-commit にも同じテストを登録してある。jj は git hooks を実行しないので、`jj check`（`lefthook run pre-commit` を呼ぶエイリアス）で実行する。
-
 ## ライセンス
 
 [MIT](LICENSE)

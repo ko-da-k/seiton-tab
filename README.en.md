@@ -81,9 +81,6 @@ There are no dependencies. Tests run on Node's built-in test runner.
 ```sh
 node --test
 ```
-
-The same tests are registered as a pre-commit job in `lefthook.yml`. jj does not run git hooks, so run them with `jj check` (an alias that calls `lefthook run pre-commit`).
-
 ## License
 
 [MIT](LICENSE)
